@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteKit — Extract Any Website's Colors, Fonts, SVGs, HD Images & SEO in 1 Click</title>
+  <meta name="description" content="Replace 4 browser extensions with one fast Chrome Side Panel studio. Extract color palettes, Tailwind tokens, fonts, SVGs, HD images, live CSS & on-page SEO audits 100% locally." />
+  <link rel="icon" href="assets/icon-128.png" type="image/png" />
+  <meta property="og:title" content="SiteKit — Colors, Fonts, SVGs, CSS & SEO Inspector for Chrome" />
+  <meta property="og:description" content="Inspect any website's brand palette, typography, SVGs, full-HD images, live CSS, and SEO in one click. 100% local & private." />
+  <meta property="og:image" content="assets/shot-colors.png" />
+  <style>
+    :root {
+      --bg: #090B10;
+      --surface: #12151E;
+      --surface-2: #181C28;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #F9FAFB;
+      --muted: #9CA3AF;
+      --accent: #6366F1;
+      --accent-2: #8B5CF6;
+      --green: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 80% 0%, rgba(99,102,241,0.22), transparent 45%),
+                  radial-gradient(circle at 10% 40%, rgba(16,185,129,0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 11, 16, 0.82); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      transition: transform 140ms ease, opacity 140ms ease; cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF; box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+    }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 84px 0 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: rgba(16,185,129,0.14); color: #34D399; border: 1px solid rgba(16,185,129,0.3);
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(34px, 5.2vw, 58px); font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.035em; max-width: 820px; margin: 0 auto 20px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #A5B4FC, #C084FC, #F472B6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto 30px;
+    }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+    .hero-shot {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6); max-width: 960px; margin: 0 auto;
+    }
+    .hero-shot img { width: 100%; display: block; }
+
+    /* Features */
+    section.block { padding: 72px 0; }
+    .sec-head { text-align: center; margin-bottom: 42px; }
+    .sec-head h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 16px; max-width: 580px; margin: 0 auto; }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .card-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(99,102,241,0.16); color: #A5B4FC;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      margin-bottom: 14px; font-weight: 800;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .shot-card {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .shot-card img { width: 100%; display: block; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 780px; margin: 0 auto; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 30px; display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: rgba(99,102,241,0.6);
+      box-shadow: 0 0 0 1px rgba(99,102,241,0.3), 0 24px 60px rgba(99,102,241,0.16);
+    }
+    .price-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #A5B4FC; text-transform: uppercase; }
+    .price-num { font-size: 42px; font-weight: 800; margin: 8px 0 4px; letter-spacing: -0.03em; }
+    .price-num span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; margin: 20px 0 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .price-list li { font-size: 14px; color: #E5E7EB; padding-left: 22px; position: relative; }
+    .price-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0;
+      color: var(--muted); font-size: 13px;
+    }
+    .foot-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .feat-grid, .gallery-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="assets/icon-128.png" alt="SiteKit logo" />
+        <span>SiteKit</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#preview">Screenshots</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a href="#pricing" class="btn btn-primary">Add to Chrome — Free</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">100% Local & Private · Chrome Side Panel Extension</div>
+        <h1>Inspect Any Website's <span>Design System, Assets & SEO</span> in 1 Click</h1>
+        <p>Replace ColorZilla, WhatFont, SVG Export, and SEO checkers with one fast studio panel. Extract colors, Tailwind tokens, fonts, SVGs, HD images, live CSS & technical SEO — without leaving your tab.</p>
+        <div class="hero-cta">
+          <a id="cwsInstallBtn" href="#pricing" class="btn btn-primary">Install Free on Chrome Web Store</a>
+          <a href="#features" class="btn btn-secondary">Explore Features</a>
+        </div>
+        <div class="hero-shot">
+          <img src="assets/shot-colors.png" alt="SiteKit Color Palette & Eyedropper Side Panel" />
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Everything Designers & Web Devs Need in One Panel</h2>
+          <p>Zero bloat, zero tracking, zero monthly subscriptions. Works on every regular website including Tailwind v4, WordPress, Elementor, Webflow & Next.js.</p>
+        </div>
+        <div class="feat-grid">
+          <div class="card">
+            <div class="card-icon">◆</div>
+            <h3>Colors, Eyedropper & Contrast</h3>
+            <p>Auto-grouped Brand, Surface & Text swatches supporting HEX, RGB, HSL, Tailwind tokens, modern <code>oklch()</code>, <code>:root</code> CSS vars & live WCAG AA/AAA checker.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">Aa</div>
+            <h3>Fonts & Type Scale</h3>
+            <p>Instantly detect Google Fonts, custom webfonts, weights, sizes, and full H1–Button type scale with 1-click Copy CSS.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⬡</div>
+            <h3>SVGs, HD Images & Videos</h3>
+            <p>Checkerboard asset grid extracts full-resolution <code>srcset</code> images, resolves <code>&lt;use&gt;</code> SVG sprites, converts SVGs to 2× Retina PNGs & detects HTML5 videos.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Live CSS & Structure Inspector</h3>
+            <p>Press <code>Alt+Shift+I</code> to hover any element for dimensions, fonts, colors & box model. Click for CSS, or <code>Shift+Click</code> for HTML + Styles structure.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">◎</div>
+            <h3>On-Page SEO & Tech Stack</h3>
+            <p>Factual 0–100 SEO score, OpenGraph social preview card, H1–H6 tree, JSON-LD Schema, Tech Stack detection & Links/Emails CSV export.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">ZIP</div>
+            <h3>1-Click Brand Kit & AI Blueprint</h3>
+            <p>Download all SVGs, HD images, Tailwind config, CSS variables, links CSV & an AI Design Blueprint prompt ready for Claude, Cursor, v0 or Elementor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="preview">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Built for Speed & Visual Clarity</h2>
+          <p>Clean dark and light studio themes that sit neatly beside any webpage.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="shot-card"><img src="assets/shot-assets.png" alt="SiteKit SVG and HD Image Asset Gallery" /></div>
+          <div class="shot-card"><img src="assets/shot-seo.png" alt="SiteKit On-Page SEO and OpenGraph Audit" /></div>
+          <div class="shot-card"><img src="assets/shot-inspector.png" alt="SiteKit Live Shadow DOM CSS Inspector" /></div>
+          <div class="shot-card"><img src="assets/shot-colors.png" alt="SiteKit Brand Color Palette Extractor" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Simple, Fair Pricing — No Subscriptions</h2>
+          <p>Generous free tier for everyday work. One-time Pro license for bulk exports and AI design blueprints.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <span class="price-tag">Free Forever</span>
+            <div class="price-num">$0 <span>/ forever</span></div>
+            <ul class="price-list">
+              <li>Full color palette, HEX/RGB/HSL/Tailwind & Eyedropper</li>
+              <li>Interactive WCAG 2.1 Contrast Checker</li>
+              <li>Font finder & full H1–Button Type Scale</li>
+              <li>Single HD image, SVG, 2× PNG & HTML5 video downloads</li>
+              <li>Live CSS & HTML Structure Hover Inspector</li>
+              <li>On-page SEO audit, OpenGraph, Tech Stack & Links CSV</li>
+            </ul>
+            <a href="#" class="btn btn-secondary">Install Free Extension</a>
+          </div>
+          <div class="price-card featured">
+            <span class="price-tag">SiteKit Pro</span>
+            <div class="price-num">$15 <span>one-time lifetime</span></div>
+            <ul class="price-list">
+              <li>Everything in Free forever</li>
+              <li>Full Passive Security Audit & 6 OWASP HTTP Headers</li>
+              <li>1-Click Bulk .ZIP download (all SVGs + full-HD images)</li>
+              <li>Copy Full AI Design & Layout Blueprint (Claude/Cursor/v0)</li>
+              <li>Full Tailwind CSS Config & Design Tokens JSON export</li>
+            </ul>
+            <a id="buyProWebsiteBtn" href="https://sitekit.lemonsqueezy.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get SiteKit Pro — $15</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <span>© 2026 SiteKit. 100% Local — zero analytics or tracking.</span>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
